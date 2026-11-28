@@ -4,7 +4,7 @@
 
 [下载 / 播放 80 秒更新 MP4](https://github.com/MyLittleShrimp/Minecraft-Remix/releases/download/v0.2.0.73/MinecraftRemix-Update-v0.2.0.73-80s-1080p.mp4)。适合作为 B站 / YouTube 横屏上传源文件；目前提供 GitHub 附件，尚未上传到视频平台。
 
-本片重新录制当前 0.73 的游戏画面，介绍从上一公开版 0.66 以来的特效更新：
+本片录制于 0.73，0.75 的 TNT 拾取修复和蘑菇时长调整未重新录片。以下画面介绍从上一公开版 0.66 以来的特效更新：
 
 | 时间 | 内容 |
 | --- | --- |

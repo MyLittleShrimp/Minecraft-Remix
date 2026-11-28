@@ -41,7 +41,7 @@ func _draw() -> void:
     draw_rect(Rect2(2300, 223, 8, 6), Color("4c7054"))
 
 func draw_signs() -> void:
-    _sign(Vector2(150, 138), "01 / 顶砖取补给", "红蘑菇强化 12 秒 · 绿宝石计分")
+    _sign(Vector2(150, 138), "01 / 顶砖取补给", "红蘑菇强化 %d 秒 · 绿宝石计分" % int(preload("res://resources/items/red_mushroom.tres").duration))
     _sign(Vector2(540, 148), "力量试炼", "剑伤害 6 → 8 · 不会变大")
     _sign(Vector2(822, 137), "02 / 留一口苹果", "恢复 4 HP · 满血时保留，可回取")
     _sign(Vector2(1360, 138), "03 / 再次补给", "强化只刷新时间 · 木平台上有奖励")

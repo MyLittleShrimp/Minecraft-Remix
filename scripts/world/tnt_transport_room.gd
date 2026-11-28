@@ -51,10 +51,28 @@ func can_interact() -> bool:
     var player: RemixPlayer=level_node().player
     return carried or player.position.distance_to(crate.position+Vector2(0,12))<52 or absf(player.position.x-lever_x)<48
 
+func _can_pick_up_loose_crate() -> bool:
+    if active or carried or docked or fuse_left>0: return false
+    var player: RemixPlayer=level_node().player
+    return player.position.distance_to(crate.position+Vector2(0,12))<52
+
+func _pick_up_crate() -> void:
+    carried=true
+    docked=false
+    var level: Node=level_node()
+    level.player.carrying_tool=true
+    level.equipment.suspend_input()
+    _hint("正在搬运 · E 放下 · 压板开桥，取回后有 6 秒通过。")
+
 func interact() -> void:
     if active: return
     var level: Node=level_node()
     var player: RemixPlayer=level.player
+    # A loose crate can overlap the lever. Recover it before handling ignition.
+    # Docked/live TNT retains the lever's ignition/cancel action.
+    if _can_pick_up_loose_crate():
+        _pick_up_crate()
+        return
     if absf(player.position.x-lever_x)<48 and not carried:
         if docked: super.interact()
         else: _hint("先把 TNT 搬到石墙前的金色爆破槽。")
@@ -74,11 +92,7 @@ func interact() -> void:
         crate.velocity=Vector2.ZERO
         _hint("TNT 已入槽 · 返回引爆杆，点燃后保持距离。" if docked else "已放下 TNT · 空手才能使用武器。")
     elif player.position.distance_to(crate.position+Vector2(0,12))<52:
-        carried=true
-        docked=false
-        player.carrying_tool=true
-        level.equipment.suspend_input()
-        _hint("正在搬运 · E 放下 · 压板开桥，取回后有 6 秒通过。")
+        _pick_up_crate()
 
 func _hint(message: String) -> void:
     level_node().toast=message
@@ -147,7 +161,10 @@ func _draw() -> void:
     draw_line(Vector2(lever_x,282),Vector2(wall_x-38,282),Color("773f3d"),2)
     draw_rect(Rect2(lever_x-10,277,20,11),Color("676e69"))
     draw_line(Vector2(lever_x,278),Vector2(lever_x+(7 if fuse_left>0 else -7),261),gold,3)
-    draw_string(ui_font,Vector2(lever_x-40,229),key+(" 取消引信" if fuse_left>0 else " 引爆"),HORIZONTAL_ALIGNMENT_LEFT,-1,10,gold)
+    var lever_action: String=" 取消引信" if fuse_left>0 else " 引爆"
+    if carried: lever_action=" 放下 TNT"
+    elif _can_pick_up_loose_crate(): lever_action=" 搬起 TNT"
+    draw_string(ui_font,Vector2(lever_x-40,229),key+lever_action,HORIZONTAL_ALIGNMENT_LEFT,-1,10,gold)
     if active:
         draw_string(ui_font,Vector2(wall_x-60,248),"爆破完成 · 通路已开",HORIZONTAL_ALIGNMENT_LEFT,-1,10,teal)
         return
